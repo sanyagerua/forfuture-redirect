@@ -52,7 +52,8 @@
       <p>
         ForFuture helps you track expenses, budgets, and savings goals and close months.
         It is not a bank, payment service, or financial advisor.
-        There is no connection to bank accounts; you enter data yourself.
+        There is no connection to bank accounts; you enter data yourself or confirm optional suggestions
+        (Android payment notifications or the iPhone shortcut for in-store Apple&nbsp;Pay).
       </p>
       <div class="info-box">
         <p>
@@ -73,12 +74,12 @@
         <tbody>
           <tr>
             <td>Account &amp; profile data</td>
-            <td>Email, password hash, language, currency, user type (onboarding), subscription status, trial end, settings</td>
+            <td>Email, password hash, language, currency, user type (onboarding), subscription status, trial end, settings; if you use Sign in with Apple or Google, the identifier and email those services share with us</td>
             <td>Supabase (EU), when you use an account</td>
           </tr>
           <tr>
             <td>Financial data (cloud backup)</td>
-            <td>Transactions, budget categories, fixed costs, savings goals, progress, learned merchants/payees, monthly income, closed month reports</td>
+            <td>Transactions (including recurring bookings you configured), budget categories, fixed costs, savings goals, progress, learned merchants/payees, monthly income, closed month reports</td>
             <td>On device and Supabase (EU) while cloud backup is on (default for accounts); device-only if you disable backup</td>
           </tr>
           <tr>
@@ -93,8 +94,13 @@
           </tr>
           <tr>
             <td>Auto-capture (optional, Android)</td>
-            <td>Text from wallet/payment notifications (e.g.&nbsp;amount, payee), only if you enable the feature</td>
+            <td>Text from selected payment-app notifications (e.g.&nbsp;amount, payee from Google Pay or PayPal), only if you enable the feature</td>
             <td>Processed locally; not uploaded to our servers</td>
+          </tr>
+          <tr>
+            <td>Auto-capture (optional, iPhone)</td>
+            <td>Amount and merchant from the shortcut / App Intent (“ForFuture – Wallet payment”) after in-store Apple&nbsp;Pay; pending queue until you save or dismiss</td>
+            <td>On device until you save a transaction (then cloud-backup rules apply) or dismiss it; not uploaded as a raw Wallet payload</td>
           </tr>
           <tr>
             <td>Voice input (optional)</td>
@@ -107,8 +113,8 @@
             <td>Local; subscription/profile flags may be in Supabase</td>
           </tr>
           <tr>
-            <td>Local alerts (Android, optional)</td>
-            <td>On-device notification shown when payment auto-capture detects a transaction (not remote marketing push)</td>
+            <td>Local alerts (optional)</td>
+            <td>On-device notification shown when auto-capture has a payment ready to review (Android and iPhone; not remote marketing push)</td>
             <td>Processed locally; we do not send remote push from our servers</td>
           </tr>
           <tr>
@@ -145,7 +151,7 @@
       <h2>4. Purposes and legal bases (Art.&nbsp;6 GDPR)</h2>
       <ul>
         <li>Contract / pre-contractual measures (Art.&nbsp;6(1)(b)): Account, app features, subscription management, support, and cloud backup of your financial data for your signed-in account (default on; you may disable it in Settings).</li>
-        <li>Consent (Art.&nbsp;6(1)(a)): Notification access (auto-capture), optional local confirmation alerts (Android), microphone (voice), optional usage analytics in the app (Firebase Analytics), and optional website cookies (Google Fonts and Firebase Analytics / Google Analytics&nbsp;4 via the cookie banner). Withdraw consent at any time with future effect.</li>
+        <li>Consent (Art.&nbsp;6(1)(a)): Notification access (Android auto-capture), optional Shortcuts/App Intent handoff of amount and merchant after in-store Apple&nbsp;Pay (iPhone), optional local confirmation alerts, microphone (voice), optional usage analytics in the app (Firebase Analytics), and optional website cookies (Google Fonts and Firebase Analytics / Google Analytics&nbsp;4 via the cookie banner). Withdraw consent at any time with future effect.</li>
         <li>Legitimate interest (Art.&nbsp;6(1)(f)): IT security, abuse prevention, error analysis in logs, enforcement of subscription rights — while respecting your interests (data minimisation).</li>
         <li>Legal obligation (Art.&nbsp;6(1)(c)): Retention under commercial/tax law where applicable.</li>
       </ul>
@@ -153,7 +159,8 @@
 
       <h2>5. Subscription (Premium) and payment processing</h2>
       <p>
-        After a 7-day free trial, continued use of the app requires a paid subscription:
+        After a 7-day free trial, adding and editing data requires a paid subscription
+        (you can still browse existing data):
       </p>
       <ul>
         <li>Monthly: €2.99 (price may be shown in your local currency in the store)</li>
@@ -183,15 +190,29 @@
       </p>
       <p>
         With cloud backup enabled, monthly income (<code>user_profiles.income</code>) and closed month reports
-        (<code>period_reports</code>) are synced to your account. Auto-capture notification text is never uploaded.
+        (<code>period_reports</code>) are synced to your account. Auto-capture notification text and pending
+        Apple&nbsp;Pay suggestions are not uploaded; only a transaction you save follows cloud-backup rules.
       </p>
 
-      <h2>7. Auto-capture of payments (Android, optional)</h2>
+      <h2>7. Auto-capture of payments (optional)</h2>
+      <h3>7.1 Android</h3>
       <p>
         If you enable this feature, we read locally on your device notification text from selected apps
         (e.g.&nbsp;Google Pay, PayPal) to detect amounts and suggest creating an expense. You confirm each entry yourself.
         Notification text is not transmitted to our servers. You can revoke access in Android settings
         (“Notification access”) at any time.
+      </p>
+      <h3>7.2 iPhone (Apple&nbsp;Pay / Shortcuts)</h3>
+      <p>
+        If you enable Auto-capture and Apple&nbsp;Pay, Add shortcut opens the shared shortcut on Apple’s iCloud page.
+        You leave ForFuture for that step. Apple provides that page under its own terms.
+        After you add the shortcut and turn the automation on, iOS can pass amount and merchant from an in-store
+        Apple&nbsp;Pay tap (NFC) into ForFuture via the App Intent “ForFuture – Wallet payment”.
+        Suggestions wait in an on-device queue until you save or dismiss them.
+        Opening or sharing that shortcut link does not send your payments to ForFuture.
+        ForFuture does not process Apple&nbsp;Pay, does not receive card numbers, and does not overlay other apps
+        with your payment video; only you confirm the expense in ForFuture.
+        You can turn the feature off in Settings or remove the shortcut in Shortcuts.
       </p>
 
       <h2>8. Voice input (optional)</h2>
@@ -204,8 +225,8 @@
       <h2>9. Recipients and processors (Art.&nbsp;28 GDPR)</h2>
       <ul>
         <li>Supabase Inc. — Authentication, database, edge functions (EU data centre Frankfurt); encryption in transit and at rest.</li>
-        <li>Apple Inc. — App Store, in-app purchases (iOS), optional on-device speech recognition.</li>
-        <li>Google Ireland Ltd. / Google LLC — Google Play, in-app purchases (Android), optional on-device speech recognition; if you opt in (app) or accept cookies (website), Firebase Analytics / Google Analytics&nbsp;4 (usage events; processing may involve Google infrastructure including outside the EU under SCCs). Google Fonts may load on the website after cookie consent.</li>
+        <li>Apple Inc. — App Store, in-app purchases (iOS), Sign in with Apple (if you choose it), optional on-device speech recognition, the iCloud Shortcuts page used to add the shared shortcut, and (if you enable it) the Shortcuts / App Intent handoff of amount and merchant on the device.</li>
+        <li>Google Ireland Ltd. / Google LLC — Google Play, in-app purchases (Android), Google Sign-In (if you choose it), optional on-device speech recognition; if you opt in (app) or accept cookies (website), Firebase Analytics / Google Analytics&nbsp;4 (usage events; processing may involve Google infrastructure including outside the EU under SCCs). Google Fonts may load on the website after cookie consent.</li>
         <li>Expo / hosting providers — App build infrastructure (no access to your financial content in normal operation).</li>
         <li>Website hosting (e.g.&nbsp;GitHub Pages / CDN) — delivery of forfuture.app static pages; server logs may include IP addresses for a limited time.</li>
       </ul>
@@ -239,7 +260,10 @@
       <h2>11. App permissions</h2>
       <p>
         Depending on use, the app may request: Internet, local storage, notifications, microphone (voice),
-        notification access (Android auto-capture), and optionally clipboard (deep link from copied payment text).
+        and notification access (Android auto-capture). On iPhone, optional Apple&nbsp;Pay auto-capture uses
+        Shortcuts / App Intents (no Photo Library access). The app does not read payment text from the
+        clipboard for auto-capture; it may use the clipboard only when you explicitly copy diagnostic
+        information (for example a handoff log) from Settings.
         Without granted permissions, individual features are unavailable.
       </p>
 
@@ -256,6 +280,8 @@
       </ul>
       <p>
         Contact: <a href="mailto:diana.iglizn@gmail.com">diana.iglizn@gmail.com</a>.
+        For data portability (Art.&nbsp;20 GDPR), request a copy of your account and cloud financial data by email;
+        there is currently no in-app export file.
         You may lodge a complaint with a supervisory authority, e.g.&nbsp;the
         State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW),
         Kavalleriestraße 2–4, 40213 Düsseldorf, Germany (Art.&nbsp;77 GDPR).
@@ -335,7 +361,7 @@
         </p>
       </div>
 
-      <div class="last-updated">Last updated: 12 September 2026</div>
+      <div class="last-updated">Last updated: 23 December 2026</div>
     </div>
 
     <!-- ─── DEUTSCH ─── -->
@@ -359,7 +385,8 @@
       <p>
         ForFuture hilft Ihnen, Ausgaben, Budgets und Sparziele zu erfassen und Monate abzuschließen.
         Es handelt sich nicht um eine Bank, keinen Zahlungsdienst und keine Finanzberatung.
-        Es besteht keine Anbindung an Bankkonten; Sie geben Daten selbst ein.
+        Es besteht keine Anbindung an Bankkonten; Sie geben Daten selbst ein oder bestätigen optionale
+        Vorschläge (Android-Zahlungsmitteilungen oder den iPhone-Kurzbefehl für Apple&nbsp;Pay an der Kasse).
       </p>
       <div class="info-box">
         <p>
@@ -381,12 +408,12 @@
         <tbody>
           <tr>
             <td>Konto- &amp; Profildaten</td>
-            <td>E-Mail, Passwort-Hash, Sprache, Währung, Nutzertyp (Onboarding), Abo-Status, Testphase-Ende, Einstellungen</td>
+            <td>E-Mail, Passwort-Hash, Sprache, Währung, Nutzertyp (Onboarding), Abo-Status, Testphase-Ende, Einstellungen; bei Sign in with Apple oder Google die Kennung und E-Mail, die uns diese Dienste übermitteln</td>
             <td>Supabase (EU), wenn Sie ein Konto nutzen</td>
           </tr>
           <tr>
             <td>Finanzdaten (Cloud-Sicherung)</td>
-            <td>Transaktionen, Budgetkategorien, Fixkosten, Sparziele, Fortschritt, gelernte Händler/Zahlungsempfänger, Monatseinkommen, abgeschlossene Monatsberichte</td>
+            <td>Transaktionen (einschließlich von Ihnen eingerichteter wiederkehrender Buchungen), Budgetkategorien, Fixkosten, Sparziele, Fortschritt, gelernte Händler/Zahlungsempfänger, Monatseinkommen, abgeschlossene Monatsberichte</td>
             <td>Auf dem Gerät und bei aktivierter Cloud-Sicherung (Standard für Konten) zusätzlich Supabase (EU); nur lokal, wenn Sie die Sicherung ausschalten</td>
           </tr>
           <tr>
@@ -401,8 +428,13 @@
           </tr>
           <tr>
             <td>Auto-Erfassung (optional, Android)</td>
-            <td>Text aus Wallet-/Pay-Benachrichtigungen (z.&nbsp;B. Betrag, Empfänger), nur wenn Sie die Funktion aktivieren</td>
+            <td>Text aus Mitteilungen ausgewählter Zahlungs-Apps (z.&nbsp;B. Betrag, Empfänger von Google Pay oder PayPal), nur wenn Sie die Funktion aktivieren</td>
             <td>Lokal verarbeitet; nicht an unsere Server hochgeladen</td>
+          </tr>
+          <tr>
+            <td>Auto-Erfassung (optional, iPhone)</td>
+            <td>Betrag und Händler aus dem Kurzbefehl / App-Intent („ForFuture – Wallet payment“) nach Apple&nbsp;Pay an der Kasse; Warteschlange bis Sie speichern oder verwerfen</td>
+            <td>Auf dem Gerät, bis Sie eine Transaktion speichern (dann gelten die Cloud-Sicherungsregeln) oder verwerfen; kein Upload als rohes Wallet-Paket</td>
           </tr>
           <tr>
             <td>Spracheingabe (optional)</td>
@@ -415,8 +447,8 @@
             <td>Lokal; Abo-/Profilflags ggf. Supabase</td>
           </tr>
           <tr>
-            <td>Lokale Hinweise (Android, optional)</td>
-            <td>On-Device-Benachrichtigung bei erkanntem Zahlungsvorgang (kein Remote-Marketing-Push)</td>
+            <td>Lokale Hinweise (optional)</td>
+            <td>On-Device-Benachrichtigung, wenn die Auto-Erfassung eine Zahlung zur Prüfung bereit hat (Android und iPhone; kein Remote-Marketing-Push)</td>
             <td>Lokal verarbeitet; kein Push von unseren Servern</td>
           </tr>
           <tr>
@@ -454,7 +486,7 @@
       <h2>4. Zwecke und Rechtsgrundlagen (Art.&nbsp;6 DSGVO)</h2>
       <ul>
         <li>Vertrag / vorvertragliche Maßnahmen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b): Konto, App-Funktionen, Abo-Verwaltung, Support sowie Cloud-Sicherung Ihrer Finanzdaten für Ihr angemeldetes Konto (standardmäßig an; in den Einstellungen abschaltbar).</li>
-        <li>Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a): Zugriff auf Benachrichtigungen (Auto-Erfassung), optionale lokale Bestätigungshinweise (Android), Sprachmikrofon, optionale Nutzungsanalyse in der App (Firebase Analytics) sowie optionale Website-Cookies (Google Fonts und Firebase Analytics / Google Analytics&nbsp;4 über das Cookie-Banner). Widerruf jederzeit mit Wirkung für die Zukunft.</li>
+        <li>Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a): Zugriff auf Benachrichtigungen (Android-Auto-Erfassung), optionale Übergabe von Betrag und Händler per Kurzbefehle/App-Intent nach Apple&nbsp;Pay an der Kasse (iPhone), optionale lokale Bestätigungshinweise, Sprachmikrofon, optionale Nutzungsanalyse in der App (Firebase Analytics) sowie optionale Website-Cookies (Google Fonts und Firebase Analytics / Google Analytics&nbsp;4 über das Cookie-Banner). Widerruf jederzeit mit Wirkung für die Zukunft.</li>
         <li>Berechtigtes Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f): IT-Sicherheit, Missbrauchsprävention, Fehleranalyse in Protokollen, Durchsetzung von Abo-Rechten — unter Wahrung Ihrer Interessen (Datenminimierung).</li>
         <li>Rechtspflicht (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c): Aufbewahrung nach Handels-/Steuerrecht, soweit anwendbar.</li>
       </ul>
@@ -462,8 +494,8 @@
 
       <h2>5. Abonnement (Premium) und Zahlungsabwicklung</h2>
       <p>
-        Nach einer kostenlosen Testphase von 7 Tagen ist die weitere Nutzung der App nur mit einem
-        kostenpflichtigen Abo möglich:
+        Nach einer kostenlosen Testphase von 7 Tagen erfordern das Anlegen und Bearbeiten von Daten ein
+        kostenpflichtiges Abo (vorhandene Daten können Sie weiter ansehen):
       </p>
       <ul>
         <li>Monatlich: 2,99&nbsp;€ (Preis kann im Store in Ihrer Landeswährung angezeigt werden)</li>
@@ -494,16 +526,30 @@
       <p>
         Bei aktivierter Cloud-Sicherung werden Monatseinkommen (<code>user_profiles.income</code>) und
         abgeschlossene Monatsberichte (<code>period_reports</code>) mit Ihrem Konto synchronisiert.
-        Benachrichtigungstexte der Auto-Erfassung werden nicht hochgeladen.
+        Benachrichtigungstexte der Auto-Erfassung und offene Apple-Pay-Vorschläge werden nicht hochgeladen;
+        nur eine von Ihnen gespeicherte Transaktion folgt den Cloud-Sicherungsregeln.
       </p>
 
-      <h2>7. Auto-Erfassung von Zahlungen (Android, optional)</h2>
+      <h2>7. Auto-Erfassung von Zahlungen (optional)</h2>
+      <h3>7.1 Android</h3>
       <p>
         Wenn Sie diese Funktion aktivieren, lesen wir lokal auf Ihrem Gerät Benachrichtigungstexte
         ausgewählter Apps (z.&nbsp;B. Google Pay, PayPal), um Beträge zu erkennen und Ihnen das Anlegen einer
         Ausgabe vorzuschlagen. Sie bestätigen jede Buchung selbst. Der Benachrichtigungstext wird
         nicht an unsere Server übertragen. Sie können den Zugriff in den Android-Einstellungen
         („Benachrichtigungszugriff“) jederzeit widerrufen.
+      </p>
+      <h3>7.2 iPhone (Apple&nbsp;Pay / Kurzbefehle)</h3>
+      <p>
+        Wenn Sie Auto-Erfassung und Apple&nbsp;Pay aktivieren, öffnet „Kurzbefehl hinzufügen“ den geteilten
+        Kurzbefehl auf der iCloud-Seite von Apple. Für diesen Schritt verlassen Sie ForFuture. Apple stellt
+        diese Seite nach eigenen Bedingungen bereit. Nachdem Sie den Kurzbefehl hinzugefügt und die Automation
+        eingeschaltet haben, kann iOS Betrag und Händler nach einem Apple-Pay-Tap an der Kasse (NFC) über den
+        App-Intent „ForFuture – Wallet payment“ an ForFuture übergeben. Vorschläge warten in einer Warteschlange
+        auf dem Gerät, bis Sie speichern oder verwerfen. Das Öffnen oder Teilen dieses Kurzbefehl-Links sendet
+        Ihre Zahlungen nicht an ForFuture. ForFuture verarbeitet Apple&nbsp;Pay nicht, erhält keine Kartennummern
+        und legt kein Zahlungsvideo über andere Apps; Sie bestätigen die Ausgabe in ForFuture.
+        Sie können die Funktion in den Einstellungen ausschalten oder den Kurzbefehl in Kurzbefehle entfernen.
       </p>
 
       <h2>8. Spracheingabe (optional)</h2>
@@ -517,8 +563,8 @@
       <h2>9. Empfänger und Auftragsverarbeiter (Art.&nbsp;28 DSGVO)</h2>
       <ul>
         <li>Supabase Inc. — Authentifizierung, Datenbank, Edge Functions (EU-Rechenzentrum Frankfurt); Verschlüsselung in Transit und at Rest.</li>
-        <li>Apple Inc. — App Store, In-App-Käufe (iOS), optionale Spracherkennung auf dem Gerät.</li>
-        <li>Google Ireland Ltd. / Google LLC — Google Play, In-App-Käufe (Android), optionale Spracherkennung auf dem Gerät; bei Einwilligung (App) bzw. Cookie-Zustimmung (Website) zusätzlich Firebase Analytics / Google Analytics&nbsp;4 (Nutzungsereignisse; Verarbeitung kann Google-Infrastruktur auch außerhalb der EU unter SCCs umfassen). Google Fonts können auf der Website nach Cookie-Zustimmung geladen werden.</li>
+        <li>Apple Inc. — App Store, In-App-Käufe (iOS), Sign in with Apple (falls gewählt), optionale Spracherkennung auf dem Gerät, die iCloud-Kurzbefehle-Seite zum Hinzufügen des geteilten Kurzbefehls sowie (falls aktiviert) die Kurzbefehle-/App-Intent-Übergabe von Betrag und Händler auf dem Gerät.</li>
+        <li>Google Ireland Ltd. / Google LLC — Google Play, In-App-Käufe (Android), Google Sign-In (falls gewählt), optionale Spracherkennung auf dem Gerät; bei Einwilligung (App) bzw. Cookie-Zustimmung (Website) zusätzlich Firebase Analytics / Google Analytics&nbsp;4 (Nutzungsereignisse; Verarbeitung kann Google-Infrastruktur auch außerhalb der EU unter SCCs umfassen). Google Fonts können auf der Website nach Cookie-Zustimmung geladen werden.</li>
         <li>Expo / Hosting-Anbieter — App-Build-Infrastruktur (kein Zugriff auf Ihre Finanzinhalte im Normalbetrieb).</li>
         <li>Website-Hosting (z.&nbsp;B. GitHub Pages / CDN) — Auslieferung der statischen Seiten von forfuture.app; Server-Logs können zeitlich begrenzt IP-Adressen enthalten.</li>
       </ul>
@@ -551,8 +597,11 @@
 
       <h2>11. App-Berechtigungen</h2>
       <p>
-        Je nach Nutzung kann die App anfordern: Internet, lokaler Speicher, Benachrichtigungen, Mikrofon (Sprache),
-        Benachrichtigungszugriff (Android Auto-Erfassung), ggf. Zwischenablage (Deep-Link aus kopiertem Zahlungstext).
+        Je nach Nutzung kann die App anfordern: Internet, lokaler Speicher, Benachrichtigungen, Mikrofon (Sprache)
+        und Benachrichtigungszugriff (Android-Auto-Erfassung). Auf dem iPhone nutzt die optionale
+        Apple-Pay-Auto-Erfassung Kurzbefehle / App Intents (keine Fotomediathek). Die App liest keine
+        Zahlungstexte aus der Zwischenablage für Auto-Erfassung; die Zwischenablage wird nur genutzt,
+        wenn Sie in den Einstellungen ausdrücklich Diagnoseinformationen (z.&nbsp;B. ein Übergabe-Log) kopieren.
         Ohne erteilte Berechtigungen stehen einzelne Funktionen nicht zur Verfügung.
       </p>
 
@@ -569,6 +618,8 @@
       </ul>
       <p>
         Anfragen an: <a href="mailto:diana.iglizn@gmail.com">diana.iglizn@gmail.com</a>.
+        Für Datenübertragbarkeit (Art.&nbsp;20 DSGVO) fordern Sie eine Kopie Ihrer Konto- und Cloud-Finanzdaten per E-Mail an;
+        es gibt derzeit keinen Export in der App.
         Beschwerderecht bei einer Aufsichtsbehörde, z.&nbsp;B. dem
         Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW),
         Kavalleriestraße 2–4, 40213 Düsseldorf (Art.&nbsp;77 DSGVO).
@@ -653,7 +704,7 @@
         </p>
       </div>
 
-      <div class="last-updated">Zuletzt aktualisiert: 12. September 2026</div>
+      <div class="last-updated">Zuletzt aktualisiert: 23. Dezember 2026</div>
     </div>
 
     <div class="footer-links">

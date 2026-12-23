@@ -73,11 +73,11 @@
       'method1.arrow': '→ automatische Erkennung',
       'method2.title': 'Wallet-Hinweis',
       'method2.p':
-        'PayPal, Google Pay oder Apple Pay — ForFuture liest den Hinweis und füllt die Buchung vor.',
+        'PayPal, Google Pay oder Apple Pay — ForFuture füllt die Buchung vor: auf Android aus der Mitteilung, auf dem iPhone über den Kurzbefehl. Du prüfst und speicherst.',
       'method2.demo': 'Zahlungsbenachrichtigung → vorausgefüllter Eintrag',
       'method2.arrow': '→ du prüfst und speicherst',
       'method3.title': 'Tippen',
-      'method3.p': 'Betrag, Kategorie, fertig — oder Zahlungstext aus der Zwischenablage einfügen.',
+      'method3.p': 'Betrag, Kategorie, fertig.',
       'method3.demo': 'Schnelleingabe — keine langen Formulare',
       'method3.arrow': '→ Kategorie-Vorschläge inklusive',
       'review.label': 'Monats-Review',
@@ -123,10 +123,10 @@
         'Du legst bis zu drei Ziele mit Betrag und Datum fest. Beim Monats-Review wird der Fortschritt aus deinem Budget aktualisiert.',
       'faq3.q': 'Muss ich Auto-Erfassung nutzen?',
       'faq3.a':
-        'Nein. Sprechen, Tippen und Einfügen funktionieren immer. Optional: auf Android Mitteilungen von PayPal/Google Pay; auf dem iPhone Apple Pay an der Kasse über eine einmalige Kurzbefehle-Automation (ForFuture – Wallet payment). Du prüfst und speicherst jede Ausgabe selbst.',
+        'Nein. Sprechen und Tippen funktionieren immer. Optional: auf Android Mitteilungen von PayPal/Google Pay; auf dem iPhone Apple Pay an der Kasse über „Kurzbefehl hinzufügen“. Du prüfst und speicherst jede Ausgabe selbst.',
       'faq3b.q': 'Wie funktioniert Apple Pay mit ForFuture?',
       'faq3b.a':
-        'Nur NFC an der Kasse (nicht online). In den Einstellungen Auto-Erfassung und Apple Pay aktivieren, dann in Kurzbefehle einmal: Wallet/Transaktion → Karte → Sofort ausführen an → Aktion „ForFuture – Wallet payment“ mit Betrag und Händler aus Kurzbefehl-Eingabe. Danach kann jede Tap-Zahlung die Ausgabe vorbefüllen.',
+        'Nur NFC an der Kasse (nicht online). In den Einstellungen „Automatisch erfassen Apple Pay“ öffnen und „Kurzbefehl hinzufügen“ tippen. Die kurze Einrichtung läuft in Kurzbefehle. Danach kann jede Tap-Zahlung die Ausgabe mit Betrag und Händler vorbefüllen. Du prüfst und speicherst.',
       'faq4.q': 'Was bedeutet Monats-Review?',
       'faq4.a':
         'Du schließt den Monat ab, erhältst einen Bericht und deine Sparziele werden aktualisiert. Quartal- und Jahresübersichten bauen darauf auf.',
@@ -234,11 +234,11 @@
       'method1.demo': '"Lunch 12 €"',
       'method1.arrow': '→ automatic recognition',
       'method2.title': 'Wallet alert',
-      'method2.p': 'PayPal, Google Pay, or Apple Pay — ForFuture reads the alert and pre-fills the entry.',
+      'method2.p': 'PayPal, Google Pay, or Apple Pay — ForFuture pre-fills the entry from an Android notification or the iPhone shortcut. You review and save.',
       'method2.demo': 'Payment notification → pre-filled entry',
       'method2.arrow': '→ you review and save',
       'method3.title': 'Type',
-      'method3.p': 'Amount, category, done — or paste payment text from the clipboard.',
+      'method3.p': 'Amount, category, done.',
       'method3.demo': 'Quick entry — no long forms',
       'method3.arrow': '→ category suggestions included',
       'review.label': 'Month review',
@@ -284,10 +284,10 @@
         'Set up to three goals with amount and date. At month review, progress updates from your budget.',
       'faq3.q': 'Do I have to use auto-capture?',
       'faq3.a':
-        'No. Speak, type, and paste always work. Optional: on Android, PayPal/Google Pay notifications; on iPhone, in-store Apple Pay via a one-time Shortcuts automation (ForFuture – Wallet payment). You always review and save each expense yourself.',
+        'No. Speak and type always work. Optional: on Android, PayPal/Google Pay notifications; on iPhone, in-store Apple Pay via Add shortcut. You always review and save each expense yourself.',
       'faq3b.q': 'How does Apple Pay work with ForFuture?',
       'faq3b.a':
-        'In-store NFC only (not online). Enable Auto-capture and Apple Pay in Settings, then in Shortcuts once: Wallet/Transaction → your card → Run Immediately on → action “ForFuture – Wallet payment” with Amount and Merchant from Shortcut Input. Each tap-to-pay can then pre-fill the expense.',
+        'In-store NFC only (not online). Open Auto-capture Apple Pay in Settings and tap Add shortcut. The short setup runs in Shortcuts. Each tap-to-pay can then pre-fill the expense with amount and merchant. You review and save.',
       'faq4.q': 'What is a month review?',
       'faq4.a':
         'You close the month, get a report, and your savings goals update. Quarter and year views build on that.',
