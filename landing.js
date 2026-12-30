@@ -504,21 +504,46 @@
     });
   }
 
+  function campaignState() {
+    if (!window.ForFutureCampaign) return null;
+    return window.ForFutureCampaign.capture(window.location.search, window.sessionStorage);
+  }
+
+  function storeHref(store, campaign) {
+    if (window.ForFutureCampaign) {
+      return window.ForFutureCampaign.storeUrl(
+        store,
+        campaign,
+        window.ForFutureCampaign.APPLE_PROVIDER_TOKEN,
+      );
+    }
+    return STORE_LINKS[store];
+  }
+
+  function trackStoreClick(store, campaign) {
+    if (!window.ForFutureAnalytics) return;
+    var params = { store: store };
+    if (window.ForFutureCampaign) {
+      var extra = window.ForFutureCampaign.analyticsParams(campaign);
+      Object.keys(extra).forEach(function (key) {
+        params[key] = extra[key];
+      });
+    }
+    window.ForFutureAnalytics.track('store_click', params);
+  }
+
   function initStoreLinks() {
+    var campaign = campaignState();
     document.querySelectorAll('[data-store="ios"]').forEach(function (el) {
-      el.setAttribute('href', STORE_LINKS.ios);
+      el.setAttribute('href', storeHref('ios', campaign));
       el.addEventListener('click', function () {
-        if (window.ForFutureAnalytics) {
-          window.ForFutureAnalytics.track('store_click', { store: 'ios' });
-        }
+        trackStoreClick('ios', campaign);
       });
     });
     document.querySelectorAll('[data-store="android"]').forEach(function (el) {
-      el.setAttribute('href', STORE_LINKS.android);
+      el.setAttribute('href', storeHref('android', campaign));
       el.addEventListener('click', function () {
-        if (window.ForFutureAnalytics) {
-          window.ForFutureAnalytics.track('store_click', { store: 'android' });
-        }
+        trackStoreClick('android', campaign);
       });
     });
   }
